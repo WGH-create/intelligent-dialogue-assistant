@@ -1,0 +1,20 @@
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+/* Chat 区域内部滚动，避免整页被消息撑开 */
+.ChatApp {
+    height: 100% !important;
+}
+
+.MessageContainer {
+    flex: 1;
+    min-height: 0;
+}

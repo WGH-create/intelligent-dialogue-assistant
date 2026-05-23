@@ -1,0 +1,73 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    # MongoDB
+    mongodb:
+      uri: "mongodb://localhost:27017/chat_memory_db2"
+    # mysql
+  datasource:
+    url: "jdbc:mysql://localhost:3306/xiaoyun?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false"
+    username: "root"
+    password: "898989"
+    driver-class-name: "com.mysql.cj.jdbc.Driver"
+
+# mybatis plus
+mybatis-plus:
+  configuration:
+    log-impl: "org.apache.ibatis.logging.stdout.StdOutImpl"
+  global-config:
+    banner: false
+
+# Springdoc
+springdoc:
+  swagger-ui:
+    path: "/swagger-ui.html"
+    tagsSorter: "alpha"
+    operationsSorter: "alpha"
+    enabled: true
+  packages-to-scan: "com.yunjing.medical_ai.controller"
+  api-docs:
+    path: "/v3/api-docs"
+    enabled: true
+  group-configs:
+    - group: "default"
+      paths-to-match: "/**"
+      packages-to-scan: "com.xiaominfo.knife4j.demo.web"
+
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: "zh_cn"
+    theme: "side"
+    docExpansion: "none"
+    requestWithCurl: false
+    showRequestHeaders: false
+    enableFilter: false
+    sorter: "alpha"
+    enableSearch: false
+    enableTryItOut: true
+
+# DeepSeek
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      api-key: "${OPENAI_API_KEY}"
+      model-name: "deepseek-r1"
+  community:
+    dashscope:
+      chat-model:
+        api-key: "${OPENAI_API_KEY}"
+        model-name: "qwen-max"
+        max-tokens: 1024
+        temperature: 0.1
+      embedding-model:
+        api-key: "${OPENAI_API_KEY}"
+        model-name: "text-embedding-v3"
+      streaming-chat-model:
+        api-key: "${OPENAI_API_KEY}"
+        model-name: "qwen-plus"
+
